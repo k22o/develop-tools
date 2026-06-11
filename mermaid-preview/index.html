@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mermaid プレビュー - Develop Tools</title>
+    <link rel="stylesheet" href="../common/common.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container mermaid-container">
+        <h1>Mermaid プレビュー</h1>
+
+        <div class="editor-layout">
+            <section class="editor-section">
+                <h2>Mermaid コード:</h2>
+                <textarea id="inputText" placeholder="Mermaid記法を入力してください...
+例:
+graph TD
+    A[開始] --> B{条件}
+    B -->|Yes| C[処理A]
+    B -->|No| D[処理B]
+    C --> E[終了]
+    D --> E"></textarea>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="TOOL.mermaidPreview.render()">▶ レンダリング</button>
+                    <button class="btn btn-secondary" onclick="TOOL.mermaidPreview.clear()">🗑️ クリア</button>
+                    <button class="btn btn-copy" onclick="TOOL.mermaidPreview.copySvg()">📋 SVGをコピー</button>
+                </div>
+            </section>
+
+            <section class="preview-section">
+                <h2>プレビュー:</h2>
+                <div id="previewArea" class="preview-area">
+                    <p class="preview-placeholder">Mermaidコードを入力してください</p>
+                </div>
+                <div id="errorArea" class="error-area" style="display:none;"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script src="../common/utils.js"></script>
+    <script src="../common/backToHome.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>

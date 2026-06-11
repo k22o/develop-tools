@@ -1,0 +1,62 @@
+.mermaid-container {
+    max-width: 1200px;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.editor-section textarea {
+    min-height: 400px;
+    font-size: 13px;
+}
+
+.preview-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-area {
+    flex: 1;
+    min-height: 400px;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fafbfc;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-area svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.preview-placeholder {
+    color: #adb5bd;
+    font-size: 14px;
+    text-align: center;
+}
+
+.error-area {
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: #fff5f5;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    color: #dc3545;
+    font-size: 13px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
