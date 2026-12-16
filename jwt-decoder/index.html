@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT デコーダー - Develop Tools</title>
+    <link rel="stylesheet" href="../common/common.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>JWT デコーダー</h1>
+
+        <section>
+            <h2><label for="inputText">JWTを入力してください:</label></h2>
+            <textarea id="inputText" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.xxxx" spellcheck="false"></textarea>
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="TOOL.jwtDecoder.clear()">🗑️ クリア</button>
+            </div>
+            <div id="tokenView" class="token-view"></div>
+            <p id="errorText" class="error-text" role="status"></p>
+        </section>
+
+        <section>
+            <h2 class="part-title part-header"><label for="headerText">Header</label></h2>
+            <textarea id="headerText" readonly placeholder="Headerがここに表示されます..."></textarea>
+            <div class="button-group">
+                <button class="btn btn-copy" onclick="TOOL.common.copyToClipboard('headerText')">📋 Headerをコピー</button>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="part-title part-payload"><label for="payloadText">Payload</label></h2>
+            <textarea id="payloadText" class="payload-area" readonly placeholder="Payloadがここに表示されます..."></textarea>
+            <p id="warningText" class="warning-text" role="status"></p>
+            <table id="claimsTable" class="claims-table" hidden>
+                <caption>日時クレーム</caption>
+                <thead>
+                    <tr><th scope="col">クレーム</th><th scope="col">値</th><th scope="col">日時（ローカル）</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="button-group">
+                <button class="btn btn-copy" onclick="TOOL.common.copyToClipboard('payloadText')">📋 Payloadをコピー</button>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="part-title part-signature"><label for="signatureText">Signature</label></h2>
+            <textarea id="signatureText" class="signature-area" readonly placeholder="Signatureがここに表示されます..."></textarea>
+            <div class="button-group">
+                <button class="btn btn-copy" onclick="TOOL.common.copyToClipboard('signatureText')">📋 Signatureをコピー</button>
+            </div>
+        </section>
+
+        <hr>
+        <section>
+            <h2>JWTとは</h2>
+            <div>
+                <p>JWT（JSON Web Token）は、<code>.</code> で区切られた3つのBase64URL文字列でできたトークンです。</p>
+                <ul>
+                    <li><strong>Header</strong>: 署名アルゴリズム（<code>alg</code>）やトークン種別（<code>typ</code>）</li>
+                    <li><strong>Payload</strong>: ユーザーIDや有効期限（<code>exp</code>）などのクレーム</li>
+                    <li><strong>Signature</strong>: HeaderとPayloadの改ざんを検知するための署名</li>
+                </ul>
+                <p>このツールはデコードのみをブラウザ内で行います。署名の検証はしません。入力したトークンは外部に送信されません。</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="../common/utils.js"></script>
+    <script src="../common/backToHome.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
